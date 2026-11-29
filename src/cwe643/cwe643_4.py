@@ -9,7 +9,8 @@ def authenticate_04():
     path = os.path.dirname(os.path.dirname((os.path.abspath(__file__))))
     xml_file_path = os.path.join(path, "resources", "users.xml")
     password = password[password.index("_") + 1:password.index("-")]
-    expression = f".//user[@pass='{password}']"
     tree = etree.parse(xml_file_path)
-    result = tree.xpath(expression)
+    xpath_evaluator = etree.XPathEvaluator(tree)
+    expression = ".//user[@pass=$password]"
+    result = xpath_evaluator(expression, password=password)
     return jsonify(data=result[0].text)
