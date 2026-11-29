@@ -4,10 +4,10 @@ import sqlite3
 class InnerClass:
     def class_function(self, city):
         client = sqlite3.connect('src/cwe89/customers_users.db')
-        query = f"SELECT * FROM Customers WHERE City = '{city}'"
-
+        query = "SELECT * FROM Customers WHERE City = ?"
+        
         cursor = client.cursor()
-        cursor.execute(query)
+        cursor.execute(query, (city,))
         result = cursor.fetchall()
         cursor.close()
         client.close()
