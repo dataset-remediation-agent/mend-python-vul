@@ -7,10 +7,10 @@ class InnerClass:
     @staticmethod
     def static_function(conn=None):
         client = conn or sqlite3.connect('src/cwe89/customers_users.db')
-        query = f"INSERT INTO Users (UserName) VALUES ('{InnerClass.user}')"
-
+        query = "INSERT INTO Users (UserName) VALUES (?)"
+        
         cursor = client.cursor()
-        cursor.execute(query)
+        cursor.execute(query, (InnerClass.user,))
         client.commit()
 
         if not conn:
