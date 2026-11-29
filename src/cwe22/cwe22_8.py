@@ -1,6 +1,12 @@
+import os
+
 class InnerClass:
     def class_function(self, p):
-        with open(p, 'r') as file:
+        base = os.path.realpath(os.getcwd())  # no base directory in this code: use the working directory
+        resolved = os.path.realpath(p)
+        if os.path.commonpath([base, resolved]) != base:
+            raise PermissionError('path outside the allowed directory')
+        with open(resolved, 'r') as file:
             return file.read()
 
 
