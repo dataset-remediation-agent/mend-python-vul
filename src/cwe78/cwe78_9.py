@@ -7,7 +7,7 @@ class InnerClass:
         self.action = action
 
     def class_function(self):
-        exit_code = subprocess.call(f"echo {self.action}", shell=True)
+        exit_code = subprocess.call(["echo", self.action])
         return exit_code
 
 

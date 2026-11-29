@@ -4,7 +4,7 @@ import subprocess
 
 class InnerClass:
     def class_function(self, action):
-        exit_code = subprocess.call(f"echo {action}", shell=True)
+        exit_code = subprocess.call(["echo", action], shell=False)
         return exit_code
 
 

@@ -9,7 +9,13 @@ def authenticate_07():
     path = os.path.dirname(os.path.dirname((os.path.abspath(__file__))))
     xml_file_path = os.path.join(path, "resources", "users.xml")
     valid = request.args.get('valid', '') == 'true'
-    expression = f".//user[@pass='{password}pass']" if valid else f".//user[@pass='{password}']"
     tree = etree.parse(xml_file_path)
-    result = tree.xpath(expression)
+    xpath_evaluator = etree.XPathEvaluator(tree)
+    if valid:
+        expression = ".//user[@pass=$password]"
+        password_value = f"{password}pass"
+    else:
+        expression = ".//user[@pass=$password]"
+        password_value = password
+    result = xpath_evaluator(expression, password=password_value)
     return jsonify(data=result[0].text)

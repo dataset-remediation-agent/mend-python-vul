@@ -6,9 +6,10 @@ from lxml import etree
 
 class InnerClass:
     def class_function(self, password, path):
-        expression = f".//user[@pass='{password}']"
         tree = etree.parse(path)
-        return tree.xpath(expression)
+        xpath_evaluator = etree.XPathEvaluator(tree)
+        expression = ".//user[@pass=$password]"
+        return xpath_evaluator(expression, password=password)
 
 
 def authenticate_08():

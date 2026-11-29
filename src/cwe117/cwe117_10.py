@@ -8,7 +8,7 @@ logging.basicConfig(level=logging.INFO)
 class InnerClass:
     @staticmethod
     def static_function(text):
-        logger.info(text)
+        logger.info(str(text).replace('\r', '').replace('\n', ''))
 
 
 def console_log_class_static(req):

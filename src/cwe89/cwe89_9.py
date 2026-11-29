@@ -7,10 +7,10 @@ class InnerClass:
 
     def class_function(self, conn=None):
         client = conn or sqlite3.connect('src/cwe89/customers_users.db')
-        query = f"INSERT INTO Users (UserName) VALUES ('{self.user}')"
-
+        query = "INSERT INTO Users (UserName) VALUES (?)"
+        
         cursor = client.cursor()
-        cursor.execute(query)
+        cursor.execute(query, (self.user,))
         client.commit()
 
         if not conn:

@@ -1,6 +1,9 @@
+from markupsafe import escape
+
+
 class InnerClass:
     def class_function(self, code):
-        return code
+        return escape(code)
 
 
 def response_send_code_class(req):

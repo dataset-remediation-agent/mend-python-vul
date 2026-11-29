@@ -7,7 +7,7 @@ logging.basicConfig(level=logging.INFO)
 
 class InnerClass:
     def class_function(self, text):
-        logger.info(text)
+        logger.info(str(text).replace('\r', '').replace('\n', ''))
 
 
 def console_log_class(req):

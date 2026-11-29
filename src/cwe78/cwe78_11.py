@@ -1,5 +1,6 @@
 from flask import request
 import subprocess
+import shlex
 
 
 class InnerClass:
@@ -7,7 +8,8 @@ class InnerClass:
 
     @staticmethod
     def static_function():
-        exit_code = subprocess.call(f"echo {InnerClass.action_var}", shell=True)
+        safe_action = shlex.quote(InnerClass.action_var)
+        exit_code = subprocess.call(f"echo {safe_action}", shell=True)
         return exit_code
 
 

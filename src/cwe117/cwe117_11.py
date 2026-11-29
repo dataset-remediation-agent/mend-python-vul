@@ -10,7 +10,7 @@ class InnerClass:
 
     @staticmethod
     def static_function():
-        logger.info(InnerClass.text_var)
+        logger.info(str(InnerClass.text_var).replace('\r', '').replace('\n', ''))
 
 
 def console_log_class_static_state(req):
