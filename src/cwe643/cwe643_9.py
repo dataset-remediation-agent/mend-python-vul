@@ -9,10 +9,11 @@ class InnerClass:
         self.password = password
         self.path = path
 
-    def class_function(self):
-        expression = f".//user[@pass='{self.password}']"
-        tree = etree.parse(self.path)
-        return tree.xpath(expression)
+        def class_function(self):
+            tree = etree.parse(self.path)
+            xpath_evaluator = etree.XPathEvaluator(tree)
+            expression = ".//user[@pass=$password]"
+            return xpath_evaluator(expression, password=self.password)
 
 
 def authenticate_09():
