@@ -6,7 +6,11 @@ class InnerClass:
 
     @staticmethod
     def static_function():
-        return redirect(InnerClass.url_var)
+        url = InnerClass.url_var
+        if (not url or not url.startswith('/') or url.startswith(('//', '/\\')) or '://' in url
+                or any(ord(c) < 32 or ord(c) == 127 for c in url)):
+            return 'URL is not a local path', 400
+        return redirect(url)
 
 
 def redirect_to_url_class_static_state(req):
