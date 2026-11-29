@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<users>
+    <user pass="securepass" active="true">Authenticated User</user>
+    <user pass="admin123" active="true">Admin User</user>
+    <user pass="guestpass" active="true">Guest User</user>
+</users>
