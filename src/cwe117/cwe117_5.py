@@ -6,7 +6,7 @@ logging.basicConfig(level=logging.INFO)
 
 
 def inner_call(text):
-    logger.info(text)
+    logger.info(str(text).replace('\r', '').replace('\n', ''))
 
 
 def console_log_call_chain(req):
