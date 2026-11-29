@@ -7,11 +7,13 @@ def pool_query_branching(req):
 
     cursor = client.cursor()
     if req.args.get('valid'):
-        query = f"SELECT * FROM Customers WHERE City = '{city}'"
-    else:
+        query = "SELECT * FROM Customers WHERE City = ?"
+        params = (city,)
+        :
         query = "SELECT * FROM Customers WHERE City = 'Haifa'"
-
-    cursor.execute(query)
+        params = ()
+        
+        or.execute(query, params)
     result = cursor.fetchall()
 
     client.close()
