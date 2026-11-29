@@ -1,3 +1,4 @@
+import os
 class InnerClass:
     path_var = None
 
@@ -5,8 +6,12 @@ class InnerClass:
     def static_function():
         if InnerClass.path_var is None:
             raise ValueError("path_var is not set")
-        with open(InnerClass.path_var, 'r') as file:
-            return file.read()
+            base = os.path.realpath(os.getcwd())  # no base directory in this code: the working directory
+            path = os.path.realpath(InnerClass.path_var)
+            if not path.startswith(base + os.sep):
+                raise PermissionError('path outside the allowed directory')
+            with open(path, 'r') as file:
+                return file.read()
 
 
 def read_file_class_static_state(req):
