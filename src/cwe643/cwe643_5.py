@@ -4,15 +4,16 @@ from flask import request, jsonify
 from lxml import etree
 
 
-def inner_call(expression, path):
+def inner_call(password, path):
     tree = etree.parse(path)
-    return tree.xpath(expression)
+    xpath_evaluator = etree.XPathEvaluator(tree)
+    expression = ".//user[@pass=$password]"
+    return xpath_evaluator(expression, password=password)
 
 
 def authenticate_05():
     password = request.args.get('password')
     path = os.path.dirname(os.path.dirname((os.path.abspath(__file__))))
     xml_file_path = os.path.join(path, "resources", "users.xml")
-    expression = f".//user[@pass='{password}']"
-    result = inner_call(expression, xml_file_path)
+    result = inner_call(password, xml_file_path)
     return jsonify(data=result[0].text)
