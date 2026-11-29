@@ -1,11 +1,13 @@
 from flask import request
+import shlex
 import subprocess
 
 
 class InnerClass:
     @staticmethod
     def static_function(action):
-        exit_code = subprocess.call(f"echo {action}", shell=True)
+        safe_action = shlex.quote(action)
+        exit_code = subprocess.call(f"echo {safe_action}", shell=True)
         return exit_code
 
 
