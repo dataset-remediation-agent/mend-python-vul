@@ -14,5 +14,5 @@ def request_controller_04():
         return jsonify(error="Malformed URL"), 400
     if parsed_url.scheme not in ("http", "https") or parsed_url.hostname not in allowed_domains:
         return jsonify(error="Invalid or disallowed URL"), 400
-    response = requests.get(url)
+    response = requests.get(parsed_url.geturl())
     return jsonify(data=response.text)
