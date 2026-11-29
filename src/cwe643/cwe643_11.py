@@ -10,9 +10,10 @@ class InnerClass:
 
     @staticmethod
     def static_function():
-        expression = f".//user[@pass='{InnerClass.password_var}']"
         tree = etree.parse(InnerClass.xml_file_path)
-        return tree.xpath(expression)
+        xpath_evaluator = etree.XPathEvaluator(tree)
+        expression = ".//user[@pass=$password]"
+        return xpath_evaluator(expression, password=InnerClass.password_var)
 
 
 def authenticate_11():
