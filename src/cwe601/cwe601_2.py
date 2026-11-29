@@ -10,5 +10,3 @@ def redirect_to_url_branching(req):
         return redirect(url)
     else:
         return redirect("/home")
-    else:
-        return redirect("/home")

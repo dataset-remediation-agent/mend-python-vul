@@ -9,11 +9,11 @@ def pool_query_branching(req):
     if req.args.get('valid'):
         query = "SELECT * FROM Customers WHERE City = ?"
         params = (city,)
-        :
+    else:
         query = "SELECT * FROM Customers WHERE City = 'Haifa'"
         params = ()
-        
-        or.execute(query, params)
+
+    cursor.execute(query, params) if params else cursor.execute(query)
     result = cursor.fetchall()
 
     client.close()
