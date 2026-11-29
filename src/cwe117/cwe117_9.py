@@ -10,7 +10,7 @@ class InnerClass:
         self.text = text
 
     def class_function(self):
-        logger.info(self.text)
+        logger.info(str(self.text).replace('\r', '').replace('\n', ''))
 
 
 def console_log_class_state(req):
