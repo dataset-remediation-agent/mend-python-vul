@@ -1,7 +1,12 @@
+import os
 class InnerClass:
     @staticmethod
     def static_function(p):
-        with open(p, 'r') as file:
+        base_dir = os.path.realpath(".")
+        full_path = os.path.realpath(p)
+        if os.path.commonpath([base_dir, full_path]) != base_dir:
+            raise ValueError("invalid path")
+        with open(full_path, 'r') as file:
             return file.read()
 
 
