@@ -1,9 +1,14 @@
+import os
 class InnerClass:
     def __init__(self, p):
         self.p = p
 
     def class_function(self):
-        with open(self.p, 'r') as file:
+        base_dir = os.path.realpath(".")
+        target_path = os.path.realpath(self.p)
+        if os.path.commonpath([base_dir, target_path]) != base_dir:
+            raise ValueError("invalid path")
+        with open(target_path, 'r') as file:
             return file.read()
 
 
