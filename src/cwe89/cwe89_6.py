@@ -7,7 +7,7 @@ def pool_query_inplace_concat(req, conn=None):
 
     client = conn or sqlite3.connect('src/cwe89/customers_users.db')
     cursor = client.cursor()
-    cursor.execute(query)
+    cursor.execute("INSERT INTO Users (UserName) VALUES (?)", (str(user),))
     client.commit()
 
     if not conn:
